@@ -1,0 +1,23 @@
+name: Cache Test
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  cache-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Cache dependencies
+        id: cache-step
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: cache-0c3c166
+
+      - name: prime-cache-0c3c166
+        run: echo "Cache hit? ${{ steps.cache-step.outputs.cache-hit }}"
